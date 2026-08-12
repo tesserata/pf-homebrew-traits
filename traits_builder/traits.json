@@ -121,7 +121,7 @@
     "id": "steady_feet",
     "name": "Steady Feet",
     "type": "advantage",
-    "cost": 3,
+    "cost": 2,
     "description": "You have great control over your step.",
     "effect": "Once a day you can ignore difficult terrain and treat it as a regular terrain instead for 1 minute.",
     "exclusive": ["clumsy"]
@@ -300,7 +300,7 @@
     "type": "disadvantage",
     "cost": 2,
     "description": "You hold an obligation to someone and must obey it or suffer the consequences.",
-    "effect": "No mechanical effects.",
+    "effect": "You must honor your obligation if it comes up. Doing so at a detriment earns a Hero Point",
     "custom_selection": true
   },
   {
