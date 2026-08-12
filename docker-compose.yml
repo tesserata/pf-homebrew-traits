@@ -1,0 +1,17 @@
+version: '3'
+services:
+  traits_builder:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    ports:
+      - "7860:7860"
+    restart: unless-stopped
+    container_name: traits_builder
+    labels:
+      tier: service
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

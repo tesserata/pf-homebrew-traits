@@ -1,0 +1,441 @@
+[
+  {
+    "id": "animal_friend",
+    "name": "Animal Friend",
+    "type": "advantage",
+    "cost": 1,
+    "description": "Animals tend to trust you, and you can read their moods better than most.",
+    "effect": "+1 on Nature and Perception (Sense Motive) checks to communicate with animals."
+  },
+  {
+    "id": "aptitude",
+    "name": "Aptitude",
+    "type": "advantage",
+    "cost": 4,
+    "description": "You are exceptionally talented in a specific skill. Select a skill it applies to.",
+    "effect": "Once a day you can reroll the selected skill check for free. You must take the new result.",
+    "custom_selection": true
+  },
+  {
+    "id": "adapted_to_cold",
+    "name": "Adapted to Cold",
+    "type": "advantage",
+    "cost": 1,
+    "description": "Your body is well suited for cold weather.",
+    "effect": "+1 to Fortitude saves to resist adverse weather effects.",
+    "exclusive": ["susceptible_to_cold"]
+  },
+  {
+    "id": "adapted_to_heat",
+    "name": "Adapted to Heat",
+    "type": "advantage",
+    "cost": 1,
+    "description": "Your body is well suited for hot weather.",
+    "effect": "+1 to Fortitude saves to resist adverse weather effects.",
+    "exclusive": ["susceptible_to_heat"]
+  },
+  {
+    "id": "magic_sense",
+    "name": "Magic Sense",
+    "type": "advantage",
+    "cost": 1,
+    "description": "You recognize magic easily.",
+    "effect": "+1 to checks to Identify spells and magical items."
+  },
+  {
+    "id": "beautiful_voice",
+    "name": "Beautiful Voice",
+    "type": "advantage",
+    "cost": 1,
+    "description": "Your voice is pleasant to the ear and well-controlled.",
+    "effect": "+1 on Performance checks that rely on using voice."
+  },
+  {
+    "id": "brave",
+    "name": "Brave",
+    "type": "advantage",
+    "cost": 1,
+    "description": "You conquer your fears easily.",
+    "effect": "+1 to Will saves to avoid being frightened"
+  },
+  {
+    "id": "contortionist",
+    "name": "Contortionist",
+    "type": "advantage",
+    "cost": 2,
+    "description": "You can bend your body to an extent most people can't.",
+    "effect": "+1 to checks made to Escape."
+  },
+  {
+    "id": "direction_sense",
+    "name": "Direction Sense",
+    "type": "advantage",
+    "cost": 1,
+    "description": "You have a good sense of direction.",
+    "effect": "+1 on Survival checks to navigate."
+  },
+  {
+    "id": "eagle_eye",
+    "name": "Eagle Eye",
+    "type": "advantage",
+    "cost": 2,
+    "description": "You have an exceptional eyesight.",
+    "effect": "+1 to sight-based Perception checks.",
+    "exclusive": ["poor_eyesight_near", "poor_eyesight_far"]
+  },
+  {
+    "id": "good_looks",
+    "name": "Good Looks",
+    "type": "advantage",
+    "cost": 2,
+    "description": "You have prominently attractive features.",
+    "effect": "+1 on Diplomacy and Performance skill checks to Make an Impression, +2 if the other party could be attracted to you.",
+    "exclusive": ["unremarkable_appearance"]
+  },
+  {
+    "id": "hatred",
+    "name": "Hatred",
+    "type": "advantage",
+    "cost": 3,
+    "description": "You have a strong distaste for a specific group of creatures.",
+    "effect": "Choose a family of creatures. You get +1 to damage rolls against this type of creatures.",
+    "custom_selection": true
+  },
+  {
+    "id": "iron_gut",
+    "name": "Iron Gut",
+    "type": "advantage",
+    "cost": 1,
+    "description": "You can stomach bad food and poisons easily.",
+    "effect": "+1 to Fortitude saves against ingested poisons."
+  },
+  {
+    "id": "sixth_sense",
+    "name": "Sixth Sense",
+    "type": "advantage",
+    "cost": 1,
+    "description": "You have an almost innate sense of danger.",
+    "effect": "+1 to Perception checks to detect traps."
+  },
+  {
+    "id": "steady_feet",
+    "name": "Steady Feet",
+    "type": "advantage",
+    "cost": 3,
+    "description": "You have great control over your step.",
+    "effect": "Once a day you can ignore difficult terrain and treat it as a regular terrain instead for 1 minute.",
+    "exclusive": ["clumsy"]
+  },
+  {
+    "id": "strong_immune_system",
+    "name": "Strong Immune System",
+    "type": "advantage",
+    "cost": 2,
+    "description": "Your body fights sickness with an impressive effectiveness.",
+    "effect": "+1 to Fortitude saves against diseases.",
+    "exclusive": ["frail"]
+  },
+  {
+    "id": "technical_mind",
+    "name": "Technical Mind",
+    "type": "advantage",
+    "cost": 1,
+    "description": "You easily make sense of mechanisms and think in complex technical systems.",
+    "effect": "+1 to Crafting checks when working with mechanisms."
+  },
+  {
+    "id": "unremarkable_appearance",
+    "name": "Unremarkable Appearance",
+    "type": "advantage",
+    "cost": 1,
+    "description": "Your features are exceptionally average.",
+    "effect": "+1 to Stealth checks in populated areas.",
+    "exclusive": ["good_looks"]
+  },
+  {
+    "id": "convincing_liar",
+    "name": "Convincing Liar",
+    "type": "advantage",
+    "cost": 2,
+    "description": "Lies come to you smoothly.",
+    "effect": "+1 to Deception checks to Lie.",
+    "exclusive": ["bad_liar"]
+  },
+  {
+    "id": "people_reader",
+    "name": "People Reader",
+    "type": "advantage",
+    "cost": 1,
+    "description": "You catch the small signs that betray a person's intent.",
+    "effect": "+1 to Perception checks to Sense Motive.",
+    "exclusive": ["gullible"]
+  },
+  {
+    "id": "polyglot",
+    "name": "Polyglot",
+    "type": "advantage",
+    "cost": 1,
+    "description": "You picked up an extra tongue somewhere along the way.",
+    "effect": "You know one additional language of your choice.",
+    "custom_selection": true
+  },
+  {
+    "id": "alert",
+    "name": "Alert",
+    "type": "advantage",
+    "cost": 1,
+    "description": "You're rarely caught flat-footed.",
+    "effect": "+1 to Perception checks to roll initiative."
+  },
+  {
+    "id": "old_favor",
+    "name": "Old Favor Owed",
+    "type": "advantage",
+    "cost": 2,
+    "description": "Someone out there owes you and will honor it.",
+    "effect": "Once per adventure you can call on this contact for a modest favor or a bit of help, subject to their means. Define the contact when you take this trait.",
+    "custom_selection": true
+  },
+  {
+    "id": "connected",
+    "name": "Connected",
+    "type": "advantage",
+    "cost": 2,
+    "description": "You have a name inside a specific faction, district, or trade.",
+    "effect": "Doors closed to strangers can open for you, at the GM's discretion, though the wrong people also know where to look for you. Define the group when you take this trait.",
+    "custom_selection": true
+  },
+
+  {
+    "id": "frail",
+    "name": "Frail",
+    "type": "disadvantage",
+    "cost": 2,
+    "description": "Your body is susceptible to diseases.",
+    "effect": "-1 to Fortitude saves against diseases.",
+    "exclusive": ["strong_immune_system"]
+  },
+  {
+    "id": "poor_eyesight_near",
+    "name": "Poor Eyesight (Near-sighted)",
+    "type": "disadvantage",
+    "cost": 2,
+    "description": "You are near-sighted.",
+    "effect": "-1 to sight-based Perception and ranged attack rolls.",
+    "exclusive": ["eagle_eye", "poor_eyesight_far"]
+  },
+    {
+    "id": "poor_eyesight_far",
+    "name": "Poor Eyesight (Far-sighted)",
+    "type": "disadvantage",
+    "cost": 2,
+    "description": "You are far-sighted.",
+    "effect": "-1 to sight-based Perception and checks made using handheld tools.",
+    "exclusive": ["eagle_eye", "poor_eyesight_near"]
+  },
+  {
+    "id": "clumsy",
+    "name": "Clumsy",
+    "type": "disadvantage",
+    "cost": 2,
+    "description": "You have a poor control over your body and are prone to tripping and hitting doorframes.",
+    "effect": "-1 to Acrobatics checks.",
+    "exclusive": ["steady_feet"]
+  },
+  {
+    "id": "phobia",
+    "name": "Phobia",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "You have a debilitating fear of something. Pick a phobia.",
+    "effect": "When near an object of your phobia, you try to escape. If you cannot, you become frightened 1. The condition stays while the source is near.",
+    "custom_selection": true
+  },
+  {
+    "id": "addiction",
+    "name": "Addiction",
+    "type": "disadvantage",
+    "cost": 3,
+    "description": "You are addicted to something. If you can't indulge in it for an amount of time decided when picking this trait, the craving makes you tense and irritable. You can start to overcome an addiction by abstaining and suffering the drawbacks for an amount of time picked based on addiction.",
+    "effect": "If you can't indulge the addiction, you get -1 on Diplomacy checks and -1 on Will saves",
+    "custom_selection": true
+  },
+  {
+    "id": "unlucky",
+    "name": "Unlucky",
+    "type": "disadvantage",
+    "cost": 2,
+    "description": "Lady Fortune does not favor you. You tend to get worse results when the outcome is purely random.",
+    "effect": "When rolling a d100, subtract 10 from the result. When rolling other random events, roll twice and pick a worse result."
+  },
+  {
+    "id": "colorblind",
+    "name": "Colorblind",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "You have one of the forms of color blindness.",
+    "effect": "-3 to color-related checks."
+  },
+  {
+    "id": "incompetent",
+    "name": "Incompetent",
+    "type": "disadvantage",
+    "cost": 2,
+    "description": "Choose a skill. You remarkably lack talent with that skill",
+    "effect": "-1 to all checks with the selected skill.",
+    "custom_selection": true
+  },
+  {
+    "id": "personality_flaw",
+    "name": "Personality Flaw",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "You have a specific personality flaw that affects your social interactions and personal wellbeing. Examples: short-tempered, stingy, vain etc.",
+    "effect": "The effect is determined by the GM upon picking the trait.",
+    "custom_selection": true
+  },
+  {
+    "id": "obligation",
+    "name": "Obligation",
+    "type": "disadvantage",
+    "cost": 2,
+    "description": "You hold an obligation to someone and must obey it or suffer the consequences.",
+    "effect": "No mechanical effects.",
+    "custom_selection": true
+  },
+  {
+    "id": "susceptible_to_cold",
+    "name": "Susceptible to Cold",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "Your body is sensitive to low temperatures.",
+    "effect": "-1 to Fortitude saves to resist adverse weather effects.",
+    "exclusive": ["adapted_to_cold"]
+  },
+  {
+    "id": "susceptible_to_heat",
+    "name": "Susceptible to Heat",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "Your body is sensitive to high temperatures.",
+    "effect": "-1 to Fortitude saves to resist adverse weather effects.",
+    "exclusive": ["adapted_to_heat"]
+  },
+  {
+    "id": "speech_impediment",
+    "name": "Speech Impediment",
+    "type": "disadvantage",
+    "cost": 2,
+    "description": "You have a speech impediment.",
+    "effect": "-1 to Diplomacy and Intimidation checks."
+  },
+  {
+    "id": "light_sleeper",
+    "name": "Light Sleeper",
+    "type": "disadvantage",
+    "cost": 3,
+    "description": "You have an exceptionally sensitive sleep and require specific accommodations.",
+    "effect": "Unless sleeping in your house or a single-person rented room, you have a 20% chance to wake up fatigued."
+  },
+  {
+    "id": "weak_stomach",
+    "name": "Weak Stomach",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "Your body handles bad food and toxins poorly.",
+    "effect": "-1 to Fortitude saves against ingested poisons.",
+    "exclusive": ["iron_gut"]
+  },
+  {
+    "id": "cowardly",
+    "name": "Cowardly",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "Fear takes hold of you easily.",
+    "effect": "-1 to Will saves to avoid being frightened.",
+    "exclusive": ["brave"]
+  },
+  {
+    "id": "bad_liar",
+    "name": "Bad Liar",
+    "type": "disadvantage",
+    "cost": 2,
+    "description": "Your face is an open book whenever you are trying to be deceitful.",
+    "effect": "-1 to Deception checks to Lie.",
+    "exclusive": ["convincing_liar"]
+  },
+  {
+    "id": "gullible",
+    "name": "Gullible",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "You tend to take people at their word.",
+    "effect": "-1 to Perception checks to Sense Motive.",
+    "exclusive": ["people_reader"]
+  },
+  {
+    "id": "illiterate",
+    "name": "Illiterate",
+    "type": "disadvantage",
+    "cost": 2,
+    "description": "You never learned your letters.",
+    "effect": "You cannot read or write, and automatically fail checks that require literacy."
+  },
+  {
+    "id": "notorious",
+    "name": "Notorious",
+    "type": "disadvantage",
+    "cost": 2,
+    "description": "Your reputation precedes you in a specific place or circle.",
+    "effect": "-1 to social checks with people who know your reputation there if you try to work against your known image. Choose the place or group when you take this trait.",
+    "custom_selection": true
+  },
+  {
+    "id": "curiosity",
+    "name": "Curiosity",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "A mystery, a secret, or a locked door is a distraction tugging at your focus.",
+    "effect": "When you turn away from a mystery without investigating, you are distracted (-1 to all skill checks) until you engage with it or leave the area. Giving in when it clearly costs you earns a Hero Point."
+  },
+  {
+    "id": "sticky_fingers",
+    "name": "Sticky Fingers",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "Small shiny things migrate into your pockets without your say-so.",
+    "effect": "Around small, unattended valuables, the GM may rule you have pocketed something without meaning to. Playing this out to your detriment earns a Hero Point."
+  },
+    {
+    "id": "flamboyancy",
+    "name": "Flamboyancy",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "The flashy option calls to you, even when the boring one is smarter.",
+    "effect": "When you take the safe, unglamorous path over a flashy risk, you are sullen and off your game (-1 to all skill checks) for 1 round. Peacocking into trouble earns a Hero Point."
+  },
+  {
+    "id": "bleeding_heart",
+    "name": "Bleeding Heart",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "You cannot walk past someone who genuinely needs help.",
+    "effect": "Ignoring someone in real need leaves you distracted (-1 to all skill checks) until you make it right or they are out of sight. Helping at real cost to yourself earns a Hero Point."
+  },
+  {
+    "id": "grudge_holder",
+    "name": "Grudge Holder",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "You log every slight and you don't let them go.",
+    "effect": "You keep a running tally of those who have wronged you and struggle to cooperate with them; the GM may call on it. Letting a grudge steer you into trouble earns a Hero Point."
+  },
+  {
+    "id": "superstitious",
+    "name": "Superstitious",
+    "type": "disadvantage",
+    "cost": 1,
+    "description": "You keep to your little rituals.",
+    "effect": "Forced to break a personal ritual or ignore a bad omen, you are frightened 1 for 1 round. Following a superstition into inconvenience earns a Hero Point."
+  }
+]
