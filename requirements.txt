@@ -5,3 +5,4 @@ fastapi==0.138
 uvicorn[standard]==0.30
 pydantic==2.12.3
 pydantic-settings==2.11.0
+numpy<2.4
