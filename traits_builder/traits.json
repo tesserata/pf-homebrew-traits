@@ -230,6 +230,14 @@
     "description": "Your small frame lets you slip away more easily. Only selectable by characters of a Small size and smaller.",
     "effect": "+1 to Stealth checks to Hide."
   },
+  {
+    "id": "nimble_fingers",
+    "name": "Nimble Fingers",
+    "type": "advantage",
+    "cost": 2,
+    "description": "Your dexterous fingers can slip into any pocket unnoticed and pick any lock quietly.",
+    "effect": "+1 to Thievery checks."
+  },
 
   {
     "id": "frail",
