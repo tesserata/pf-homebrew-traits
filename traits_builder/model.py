@@ -34,6 +34,10 @@ class Trait(BaseModel):
         return -self.cost if self.is_advantage else self.cost
 
 
+def base_id(key: str) -> str:
+    return key.split("#", 1)[0]
+
+
 class TraitLibrary:
 
     def __init__(self, traits: Iterable[Trait]) -> None:
@@ -70,9 +74,11 @@ class TraitLibrary:
     def of_type(self, trait_type: TraitType) -> list[Trait]:
         return [t for t in self._traits if t.type is trait_type]
 
-    def conflicts(self, trait_id: str, selected_ids: Iterable[str]) -> list[Trait]:
+    def conflicts(self, trait_id: str, selected_keys: Iterable[str]) -> list[Trait]:
         blocked = self._exclusions.get(trait_id, set())
-        return [self._by_id[sid] for sid in selected_ids if sid in blocked]
+        return [
+            self._by_id[base_id(k)] for k in selected_keys if base_id(k) in blocked
+        ]
 
     def exclusive_with(self, trait_id: str) -> list[Trait]:
         ids = self._exclusions.get(trait_id, set())
@@ -81,49 +87,51 @@ class TraitLibrary:
             key=lambda t: t.name.lower(),
         )
 
-    def pool(self, selected_ids: Iterable[str], starting_pool: int) -> int:
-        return starting_pool + sum(self.get(sid).pool_delta for sid in selected_ids)
+    def pool(self, selected_keys: Iterable[str], starting_pool: int) -> int:
+        return starting_pool + sum(
+            self.get(base_id(k)).pool_delta for k in selected_keys
+        )
 
-    def spent_gained(self, selected_ids: Iterable[str]) -> tuple[int, int]:
-        selected = [self.get(sid) for sid in selected_ids]
+    def spent_gained(self, selected_keys: Iterable[str]) -> tuple[int, int]:
+        selected = [self.get(base_id(k)) for k in selected_keys]
         spent = sum(t.cost for t in selected if t.is_advantage)
         gained = sum(t.cost for t in selected if not t.is_advantage)
         return spent, gained
 
     def summary(
-        self,
-        selected_ids: Iterable[str],
-        starting_pool: int,
-        custom: dict[str, str] | None = None,
+            self,
+            selected_keys: Iterable[str],
+            starting_pool: int,
+            custom: dict[str, str] | None = None,
     ) -> str:
-        selected_ids = list(selected_ids)
-        if not selected_ids:
+        selected_keys = list(selected_keys)
+        if not selected_keys:
             return "No traits selected."
         custom = custom or {}
 
         lines: list[str] = []
         for heading, trait_type in (
-            ("Advantages", TraitType.ADVANTAGE),
-            ("Disadvantages", TraitType.DISADVANTAGE),
+                ("Advantages", TraitType.ADVANTAGE),
+                ("Disadvantages", TraitType.DISADVANTAGE),
         ):
             chosen = [
-                self.get(sid)
-                for sid in selected_ids
-                if self.get(sid).type is trait_type
+                (k, self.get(base_id(k)))
+                for k in selected_keys
+                if self.get(base_id(k)).type is trait_type
             ]
             if chosen:
                 lines.append(f"{heading}:")
-                for t in chosen:
-                    detail = custom.get(t.id, "").strip()
+                for k, t in chosen:
+                    detail = custom.get(k, "").strip()
                     name = f"{t.name} ({detail})" if detail else t.name
                     lines.append(f"\t{name} ({t.sign}{t.cost})")
 
         lines.append("Effects:")
-        for sid in selected_ids:
-            t = self.get(sid)
-            detail = custom.get(sid, "").strip()
+        for k in selected_keys:
+            t = self.get(base_id(k))
+            detail = custom.get(k, "").strip()
             effect = f"{t.effect} ({detail})" if detail else t.effect
             lines.append(f"\t{effect}")
 
-        lines.append(f"\nPool: {self.pool(selected_ids, starting_pool)}")
+        lines.append(f"\nPool: {self.pool(selected_keys, starting_pool)}")
         return "\n".join(lines)

@@ -213,6 +213,23 @@
     "description": "You're just so small and adorable; it's especially difficult to say no to you.",
     "effect": "+1 on Diplomacy and Performance skill checks to Make an Impression, +1 to the same checks of other party members when you Aid them."
   },
+  {
+    "id": "lucky",
+    "name": "Lucky",
+    "type": "advantage",
+    "cost": 2,
+    "description": "Lady Fortune favors you. You tend to get better results when the outcome is purely random.",
+    "effect": "When rolling a d100, add 10 to the result. When rolling other random events, roll twice and pick a better result.",
+    "exclusive": ["unlucky"]
+  },
+  {
+    "id": "small",
+    "name": "Small",
+    "type": "advantage",
+    "cost": 2,
+    "description": "Your small frame lets you slip away more easily. Only selectable by characters of a Small size and smaller.",
+    "effect": "+1 to Stealth checks to Hide."
+  },
 
   {
     "id": "frail",
@@ -274,7 +291,8 @@
     "type": "disadvantage",
     "cost": 2,
     "description": "Lady Fortune does not favor you. You tend to get worse results when the outcome is purely random.",
-    "effect": "When rolling a d100, subtract 10 from the result. When rolling other random events, roll twice and pick a worse result."
+    "effect": "When rolling a d100, subtract 10 from the result. When rolling other random events, roll twice and pick a worse result.",
+    "exclusive": ["lucky"]
   },
   {
     "id": "colorblind",
