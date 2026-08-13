@@ -22,7 +22,7 @@
     "type": "advantage",
     "cost": 1,
     "description": "Your body is well suited for cold weather.",
-    "effect": "+1 to Fortitude saves to resist adverse weather effects.",
+    "effect": "+1 to Fortitude saves to resist adverse cold effects.",
     "exclusive": ["susceptible_to_cold"]
   },
   {
@@ -31,7 +31,7 @@
     "type": "advantage",
     "cost": 1,
     "description": "Your body is well suited for hot weather.",
-    "effect": "+1 to Fortitude saves to resist adverse weather effects.",
+    "effect": "+1 to Fortitude saves to resist adverse heat effects.",
     "exclusive": ["susceptible_to_heat"]
   },
   {
@@ -205,6 +205,14 @@
     "effect": "Doors closed to strangers can open for you, at the GM's discretion, though the wrong people also know where to look for you. Define the group when you take this trait.",
     "custom_selection": true
   },
+  {
+    "id": "cute",
+    "name": "Cute",
+    "type": "advantage",
+    "cost": 2,
+    "description": "You're just so small and adorable; it's especially difficult to say no to you.",
+    "effect": "+1 on Diplomacy and Performance skill checks to Make an Impression, +1 to the same checks of other party members when you Aid them."
+  },
 
   {
     "id": "frail",
@@ -309,7 +317,7 @@
     "type": "disadvantage",
     "cost": 1,
     "description": "Your body is sensitive to low temperatures.",
-    "effect": "-1 to Fortitude saves to resist adverse weather effects.",
+    "effect": "-1 to Fortitude saves to resist adverse cold effects.",
     "exclusive": ["adapted_to_cold"]
   },
   {
@@ -318,7 +326,7 @@
     "type": "disadvantage",
     "cost": 1,
     "description": "Your body is sensitive to high temperatures.",
-    "effect": "-1 to Fortitude saves to resist adverse weather effects.",
+    "effect": "-1 to Fortitude saves to resist adverse heat effects.",
     "exclusive": ["adapted_to_heat"]
   },
   {
