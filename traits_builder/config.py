@@ -13,7 +13,7 @@ class Config(BaseSettings):
     PROJECT_NAME: str = "Trait builder"
     DEBUG: bool = False
 
-    TRAITS_FILE: Path = Path(__file__).resolve().parent / "traits.json"
+    TRAITS_FILE: Path = Path(__file__).resolve().parent / "traits.yaml"
 
     STARTING_POOL: int = 0
     ENFORCE_BUDGET: bool = False

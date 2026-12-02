@@ -1,0 +1,11 @@
+{
+  "name": "pf2e-homebrew-traits",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "py tools/build.py && node tools/pack.mjs"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^3.0.3"
+  }
+}

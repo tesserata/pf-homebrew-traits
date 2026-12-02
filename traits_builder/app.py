@@ -29,7 +29,7 @@ async (text) => {
   const btn = document.getElementById("copy-export-btn");
   if (btn) {
     if (!btn.dataset.orig) btn.dataset.orig = btn.innerHTML;
-    btn.textContent = "Copied ✓";
+    btn.textContent = "Copied";
     btn.classList.add("copied");
     clearTimeout(window.__copyResetTimer);
     window.__copyResetTimer = setTimeout(() => {

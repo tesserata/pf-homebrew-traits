@@ -3,6 +3,7 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Iterable, Iterator
 
+import yaml
 from pydantic import BaseModel, Field
 
 
@@ -57,6 +58,11 @@ class TraitLibrary:
     @classmethod
     def from_json(cls, path: str | Path) -> "TraitLibrary":
         raw = json.loads(Path(path).read_text(encoding="utf-8"))
+        return cls(Trait.model_validate(item) for item in raw)
+
+    @classmethod
+    def from_yaml(cls, path: str | Path) -> "TraitLibrary":
+        raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or []
         return cls(Trait.model_validate(item) for item in raw)
 
     def __iter__(self) -> Iterator[Trait]:

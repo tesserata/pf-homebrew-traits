@@ -1,0 +1,111 @@
+- id: animal_friend
+  name: Animal Friend
+  type: advantage
+  cost: 1
+  description: "Animals tend to trust you, and you can read their moods better than most."
+  effect: "+1 on Nature and Perception (Sense Motive) checks to communicate with animals."
+  toggles:
+    - id: animal_talk
+      label: "Animal Friend: communicating with an animal"
+  modifiers:
+    - skill: [nature, perception]
+      value: 1
+      type: circumstance
+      when: animal_talk
+
+- id: aptitude
+  name: Aptitude
+  type: advantage
+  cost: 4
+  description: "You are exceptionally talented in a specific skill. Select a skill it applies to."
+  effect: "Once a day you can reroll the selected skill check for free. You must take the new result."
+  custom_selection: true
+  rules:
+    - key: ChoiceSet
+      flag: aptitude
+      prompt: Choose the skill your aptitude applies to
+      choices:
+        config: skills
+    - key: Note
+      selector: "{item|flags.system.rulesSelections.aptitude}"
+      title: "{item|name}"
+      text: Once per day, you can reroll this check for free. You must take the new result.
+  action_type: free
+  frequency: { max: 1, per: day }
+
+- id: adapted_to_cold
+  name: Adapted to Cold
+  type: advantage
+  cost: 1
+  description: "Your body is well suited for cold weather."
+  effect: "+1 to Fortitude saves to resist adverse cold effects."
+  exclusive: [susceptible_to_cold]
+  toggles:
+    - id: cold
+      label: "Cold weather"
+  modifiers:
+    - skill: fortitude
+      value: 1
+      type: circumstance
+      when: cold
+
+- id: adapted_to_heat
+  name: Adapted to Heat
+  type: advantage
+  cost: 1
+  description: "Your body is well suited for hot weather."
+  effect: "+1 to Fortitude saves to resist adverse heat effects."
+  exclusive: [susceptible_to_heat]
+  toggles:
+    - id: hot
+      label: "Hot weather"
+  modifiers:
+    - skill: fortitude
+      value: 1
+      type: circumstance
+      when: hot
+
+- id: magic_sense
+  name: "Magic Sense"
+  type: advantage
+  cost: 1
+  description: "You recognize magic easily."
+  effect: "+1 to checks to Identify spells and magical items."
+  toggles:
+    - id: identifying
+      label: "Identifying a spell or a magical item"
+  modifiers:
+    - skill: [arcana, occultism, religion, nature]
+      value: 1
+      type: circumstance
+      when: identifying
+
+- id: beautiful_voice
+  name: "Beautiful Voice"
+  type: advantage
+  cost: 1
+  description: "Your voice is pleasant to the ear and well-controlled."
+  effect: "+1 on Performance checks that rely on using voice."
+  toggles:
+    - id: voice_performance
+      label: "Using voice for a performance"
+  modifiers:
+    - skill: performance
+      value: 1
+      type: circumstance
+      when: voice_performance
+
+- id: brave
+  name: Brave
+  type: advantage
+  cost: 1
+  description: "You conquer your fears easily."
+  effect: "+1 to Will saves to avoid being frightened"
+  modifiers:
+    - skill: will
+      value: 1
+      predicate: ["item:trait:fear"]
+    - skill: will-dc
+      value: 1
+      predicate:
+        - or: [action:demoralize, item:trait:fear]

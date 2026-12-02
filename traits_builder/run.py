@@ -18,7 +18,7 @@ def health():
 
 def attach(app: FastAPI, path: str = "/") -> FastAPI:
     config = get_config()
-    library = TraitLibrary.from_json(config.TRAITS_FILE)
+    library = TraitLibrary.from_yaml(config.TRAITS_FILE)
     demo = build_demo(config, library)
     demo.queue()
     return gr.mount_gradio_app(app, demo, path=path, theme=THEME, css=CSS)
