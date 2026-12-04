@@ -154,10 +154,12 @@ def build_item(trait: dict) -> dict:
     item_id = stable_id(f"pf2e-character-traits:{slug}")
 
     description = ""
+    if trait.get("cost"):
+        description += f"<b>Cost: </b> {trait['cost']}"
     if trait.get("description"):
         description += f"<p><em>{trait['description'].strip()}</em></p>"
-        if trait.get("effect"):
-            description += "<hr />"
+    if trait.get("effect"):
+        description += "<hr />"
     description += to_html(trait.get("effect"))
 
     return {
@@ -182,7 +184,7 @@ def build_item(trait: dict) -> dict:
             "traits": {
                 "otherTags": [],
                 "rarity": "common",
-                "value": [TAG_TRAIT, trait.get("type"), *as_list(trait.get("pf2e_traits"))]
+                "value": [TAG_TRAIT, "homebrew", trait.get("type"), *as_list(trait.get("pf2e_traits"))]
             },
         },
         "effects": [],

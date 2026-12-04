@@ -57,6 +57,10 @@
           "disadvantage": {
             "label": "Disadvantage",
             "description": "A detrimental trait. Restores pool point on selection."
+          },
+          "homebrew": {
+            "label": "Homebrew",
+            "description": "A little extra something lovingly crafted by your GM."
           }
         }
       }

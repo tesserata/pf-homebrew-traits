@@ -111,3 +111,19 @@
       value: 1
       predicate:
         - or: [action:demoralize, item:trait:fear]
+
+- id: contortionist
+  name: Contortionist
+  type: advantage
+  cost: 2
+  description: "You can bend your body to an extent most people can't."
+  effect: "+1 to checks made to Escape."
+  toggles:
+    - id: escaping
+      label: "Trying to Escape"
+  modifiers:
+    - skill: [acrobatics, athletics]
+      value: 1
+      type: circumstance
+      when: escaping
+
