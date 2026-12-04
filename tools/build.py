@@ -53,7 +53,7 @@ def to_html(text: str | None) -> str:
         return ""
     text = text.strip()
     if text.startswith("<"):
-        return text  # already HTML
+        return text
     paragraphs = [p.strip().replace("\n", " ") for p in re.split(r"\n\s*\n", text)]
     return "".join(f"<p>{p}</p>" for p in paragraphs if p)
 
@@ -108,7 +108,6 @@ def build_rules(trait: dict, slug: str) -> list:
             "type": mtype,
             "value": m["value"],
             "label": m.get("label", name),
-            # unique slug so several modifiers on one trait don't dedupe each other
             "slug": f"{slug}-{i}",
         }
         predicate = build_predicate(m, toggles, where)
@@ -137,7 +136,6 @@ def build_rules(trait: dict, slug: str) -> list:
                 rule["outcome"] = as_list(n["outcome"])
             rules.append(rule)
 
-    # Raw passthrough
     rules.extend(as_list(trait.get("rules")))
     return rules
 
@@ -175,7 +173,7 @@ def build_item(trait: dict) -> dict:
             "publication": PUBLICATION,
             "rules": build_rules(trait, slug),
             "slug": slug,
-            "traits": {"otherTags": [], "rarity": "common", "value": [TAG_TRAIT]},
+            "traits": {"otherTags": [], "rarity": "common", "value": [TAG_TRAIT, *as_list(trait.get("pf2e_traits"))]},
         },
         "effects": [],
         "folder": None,

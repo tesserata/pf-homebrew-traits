@@ -79,6 +79,7 @@
       value: 1
       type: circumstance
       when: identifying
+      label: "Magic Sense (identifying a spell or magic item)"
 
 - id: beautiful_voice
   name: "Beautiful Voice"
@@ -86,6 +87,7 @@
   cost: 1
   description: "Your voice is pleasant to the ear and well-controlled."
   effect: "+1 on Performance checks that rely on using voice."
+  pf2e_traits: [auditory, linguistic]
   toggles:
     - id: voice_performance
       label: "Using voice for a performance"
