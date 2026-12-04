@@ -49,6 +49,14 @@
           "character-trait": {
             "label": "Character Trait",
             "description": "A personal trait granted as a free bonus feat. It does not use a feat slot."
+          },
+          "advantage": {
+            "label": "Advantage",
+            "description": "A beneficial trait. Depletes pool point on selection."
+          },
+          "disadvantage": {
+            "label": "Disadvantage",
+            "description": "A detrimental trait. Restores pool point on selection."
           }
         }
       }
