@@ -75,12 +75,14 @@ def build_rules(trait: dict, slug: str) -> list:
     rules: list[dict] = []
 
     toggles: dict[str, str] = {}
+    toggle_labels: dict[str, str] = {}
     for t in as_list(trait.get("toggles")):
         tid = t.get("id")
         if not tid:
             raise TraitError(f"{name}: every toggle needs an `id`")
         option = f"{slug}-{slugify(tid)}"
         toggles[tid] = option
+        toggle_labels[tid] = t.get("label", name)
         rule = {
             "key": "RollOption",
             "domain": "all",
@@ -94,6 +96,10 @@ def build_rules(trait: dict, slug: str) -> list:
 
     for i, m in enumerate(as_list(trait.get("modifiers")), start=1):
         where = f"{name} / modifier {i}"
+        when = m.get("when")
+        default_label = (
+            f"{name}: {toggle_labels[when]}" if when in toggle_labels else name
+        )
         selectors = as_list(m.get("skill"))
         if not selectors:
             raise TraitError(f"{where}: needs `skill`")
@@ -107,7 +113,7 @@ def build_rules(trait: dict, slug: str) -> list:
             "selector": selectors[0] if len(selectors) == 1 else selectors,
             "type": mtype,
             "value": m["value"],
-            "label": m.get("label", name),
+            "label": m.get("label", default_label),
             "slug": f"{slug}-{i}",
         }
         predicate = build_predicate(m, toggles, where)
@@ -173,7 +179,11 @@ def build_item(trait: dict) -> dict:
             "publication": PUBLICATION,
             "rules": build_rules(trait, slug),
             "slug": slug,
-            "traits": {"otherTags": [], "rarity": "common", "value": [TAG_TRAIT, *as_list(trait.get("pf2e_traits"))]},
+            "traits": {
+                "otherTags": [],
+                "rarity": "common",
+                "value": [TAG_TRAIT, trait.get("type"), *as_list(trait.get("pf2e_traits"))]
+            },
         },
         "effects": [],
         "folder": None,

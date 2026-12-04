@@ -5,3 +5,5 @@
 node_modules/
 src/packs/
 packs/
+package-lock.json
+module.zip
