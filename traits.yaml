@@ -12,6 +12,8 @@
       value: 1
       type: circumstance
       when: animal_talk
+  notes: []
+  rules: []
 
 - id: aptitude
   name: Aptitude
@@ -32,6 +34,7 @@
       text: Once per day, you can reroll this check for free. You must take the new result.
   action_type: free
   frequency: { max: 1, per: day }
+  notes: []
 
 - id: adapted_to_cold
   name: Adapted to Cold
@@ -48,6 +51,8 @@
       value: 1
       type: circumstance
       when: cold
+  notes: []
+  rules: []
 
 - id: adapted_to_heat
   name: Adapted to Heat
@@ -64,6 +69,8 @@
       value: 1
       type: circumstance
       when: hot
+  notes: []
+  rules: []
 
 - id: magic_sense
   name: "Magic Sense"
@@ -79,7 +86,8 @@
       value: 1
       type: circumstance
       when: identifying
-      label: "Magic Sense (identifying a spell or magic item)"
+  notes: []
+  rules: []
 
 - id: beautiful_voice
   name: "Beautiful Voice"
@@ -96,6 +104,8 @@
       value: 1
       type: circumstance
       when: voice_performance
+  notes: []
+  rules: []
 
 - id: brave
   name: Brave
@@ -111,6 +121,8 @@
       value: 1
       predicate:
         - or: [action:demoralize, item:trait:fear]
+  notes: []
+  rules: []
 
 - id: contortionist
   name: Contortionist
@@ -126,4 +138,794 @@
       value: 1
       type: circumstance
       when: escaping
+  notes: []
+  rules: []
 
+- id: direction_sense
+  name: "Direction Sense"
+  type: advantage
+  cost: 1
+  description: "You have a good sense of direction."
+  effect: "+1 on Survival checks to navigate."
+  pf2e_traits: []
+  toggles:
+    - id: navigating
+      label: "Using Survival to navigate."
+  modifiers:
+    - skill: survival
+      value: 1
+      type: circumstance
+      when: navigating
+  notes: []
+  rules: []
+
+- id: eagle_eye
+  name: "Eagle Eye"
+  type: advantage
+  cost: 2
+  description: "You have an exceptional eyesight."
+  effect: "+1 to sight-based Perception checks."
+  exclusive: [poor_eyesight_near, poor_eyesight_far]
+  pf2e_traits: [visual]
+  toggles:
+    - id: sight_perception
+      label: "Using eyesight for Perception."
+  modifiers:
+    - skill: perception
+      value: 1
+      type: circumstance
+      when: sight_perception
+  notes: []
+  rules: []
+
+- id: good_looks
+  name: "Good Looks"
+  type: advantage
+  cost: 2
+  description: "You have prominently attractive features."
+  effect: "+1 on Diplomacy and Performance skill checks to Make an Impression, +2 if the other party could be attracted to you."
+  exclusive: [unremarkable_appearance]
+  pf2e_traits: [visual]
+  toggles:
+    - id: impression
+      label: "Make an Impression"
+  modifiers:
+    - skill: [diplomacy, performance]
+      value: 1
+      type: circumstance
+      when: impression
+  notes:
+    - skill: [diplomacy, performance]
+      text: "+1 more if the other party could be attracted to you."
+  rules: []
+
+- id: hatred
+  name: "Hatred"
+  type: advantage
+  cost: 3
+  description: "You have a strong distaste for a specific group of creatures."
+  effect: "Choose a family of creatures. You get +1 to damage rolls against this type of creatures."
+  custom_selection: true
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules:
+    - key: ChoiceSet
+      flag: hatred
+      prompt: Choose the creature family you hate
+      choices:
+        config: creatureTraits
+    - key: FlatModifier
+      selector: damage
+      type: circumstance
+      value: 1
+      predicate: ["target:trait:{item|flags.system.rulesSelections.hatred}"]
+
+- id: iron_gut
+  name: "Iron Gut"
+  type: advantage
+  cost: 1
+  description: "You can stomach bad food and poisons easily."
+  effect: "+1 to Fortitude saves against ingested poisons."
+  pf2e_traits: []
+  toggles: []
+  modifiers:
+    - skill: fortitude
+      value: 1
+      type: circumstance
+      predicate: ["item:trait:poison", "item:trait:ingested"]
+      label: "Iron Gut (vs ingested poison)"
+  notes: []
+  rules: []
+
+- id: sixth_sense
+  name: "Sixth Sense"
+  type: advantage
+  cost: 1
+  description: "You have an almost innate sense of danger."
+  effect: "+1 to Perception checks to detect traps."
+  pf2e_traits: []
+  toggles:
+    - id: trap_detection
+      label: "Detecting traps."
+  modifiers:
+    - skill: perception
+      value: 1
+      type: circumstance
+      when: trap_detection
+  notes: []
+  rules: []
+
+- id: steady_feet
+  name: "Steady Feet"
+  type: advantage
+  cost: 2
+  description: "You have great control over your step."
+  effect: "Once a day you can ignore difficult terrain and treat it as a regular terrain instead for 1 minute."
+  exclusive: [clumsy]
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  action_type: free
+  frequency: { max: 1, per: day }
+
+- id: strong_immune_system
+  name: "Strong Immune System"
+  type: advantage
+  cost: 2
+  description: "Your body fights sickness with an impressive effectiveness."
+  effect: "+1 to Fortitude saves against diseases."
+  exclusive: [frail]
+  pf2e_traits: []
+  toggles: []
+  modifiers:
+    - skill: fortitude
+      value: 1
+      type: circumstance
+      predicate: ["item:trait:disease"]
+      label: "Strong Immune System (vs diseases)"
+  notes: []
+  rules: []
+
+- id: technical_mind
+  name: "Technical Mind"
+  type: advantage
+  cost: 1
+  description: "You easily make sense of mechanisms and think in complex technical systems."
+  effect: "+1 to Crafting checks when working with mechanisms."
+  pf2e_traits: []
+  toggles:
+    - id: working_mechanisms
+      label: "Working with mechanisms."
+  modifiers:
+    - skill: crafting
+      value: 1
+      type: circumstance
+      when: working_mechanisms
+  notes: []
+  rules: []
+
+- id: unremarkable_appearance
+  name: "Unremarkable Appearance"
+  type: advantage
+  cost: 1
+  description: "Your features are exceptionally average."
+  effect: "+1 to Stealth checks in populated areas."
+  exclusive: [good_looks]
+  pf2e_traits: []
+  toggles:
+    - id: crowded
+      label: "Hiding in a crowd."
+  modifiers:
+    - skill: stealth
+      value: 1
+      type: circumstance
+      when: crowded
+  notes: []
+  rules: []
+
+- id: convincing_liar
+  name: "Convincing Liar"
+  type: advantage
+  cost: 2
+  description: "Lies come to you smoothly."
+  effect: "+1 to Deception checks to Lie."
+  exclusive: [bad_liar]
+  pf2e_traits: []
+  toggles:
+    - id: lying
+  modifiers:
+    - skill: deception
+      value: 1
+      type: circumstance
+      when: lying
+  notes: []
+  rules: []
+
+- id: people_reader
+  name: "People Reader"
+  type: advantage
+  cost: 1
+  description: "You catch the small signs that betray a person's intent."
+  effect: "+1 to Perception checks to Sense Motive."
+  exclusive: [gullible]
+  pf2e_traits: []
+  toggles:
+    - id: reading_people
+      label: "Sense motive"
+  modifiers:
+    - skill: perception
+      value: 1
+      type: circumstance
+      when: reading_people
+  notes: []
+  rules: []
+
+- id: polyglot
+  name: "Polyglot"
+  type: advantage
+  cost: 1
+  description: "You picked up an extra tongue somewhere along the way."
+  effect: "You know one additional language of your choice."
+  custom_selection: true
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules:
+    - key: ActiveEffectLike
+      mode: add
+      path: system.build.languages.max
+      value: 1
+
+- id: alert
+  name: "Alert"
+  type: advantage
+  cost: 1
+  description: "You're rarely caught flat-footed."
+  effect: "+1 to Perception checks to roll initiative."
+  pf2e_traits: []
+  toggles: []
+  modifiers:
+    - skill: initiative
+      value: 1
+      type: circumstance
+      predicate: [perception]
+  notes: []
+  rules: []
+
+- id: old_favor
+  name: "Old Favor Owed"
+  type: advantage
+  cost: 2
+  description: "Someone out there owes you and will honor it."
+  effect: "Once per adventure you can call on this contact for a modest favor or a bit of help, subject to their means. Define the contact when you take this trait."
+  custom_selection: true
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+  prompt: "Specify your contact"
+
+- id: connected
+  name: "Connected"
+  type: advantage
+  cost: 2
+  description: "You have a name inside a specific faction, district, or trade."
+  effect: "Doors closed to strangers can open for you, at the GM's discretion, though the wrong people also know where to look for you. Define the group when you take this trait."
+  custom_selection: true
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+  prompt: "Specify your connection"
+
+- id: cute
+  name: "Cute"
+  type: advantage
+  cost: 2
+  description: "You're just so small and adorable; it's especially difficult to say no to you."
+  effect: "+1 on Diplomacy and Performance skill checks to Make an Impression, +1 to the same checks of other party members when you Aid them."
+  pf2e_traits: []
+  toggles:
+    - id: impression_cute
+      label: "Make an Impression or Aid a party member"
+  modifiers:
+    - skill: [diplomacy, performance]
+      value: 1
+      type: circumstance
+      when: impression_cute
+  rules: []
+
+- id: lucky
+  name: "Lucky"
+  type: advantage
+  cost: 2
+  description: "Lady Fortune favors you. You tend to get better results when the outcome is purely random."
+  effect: "When rolling a flat check, roll twice and pick a better result."
+  exclusive: [unlucky]
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules:
+    - key: RollTwice
+      selector: flat-check
+      keep: higher
+
+- id: small
+  name: "Small"
+  type: advantage
+  cost: 2
+  description: "Your small frame lets you slip away more easily. Only selectable by characters of a Small size and smaller."
+  effect: "+1 to Stealth checks to Hide."
+  pf2e_traits: []
+  toggles: []
+  modifiers:
+    - skill: stealth
+      value: 1
+      type: untyped
+  notes: []
+  rules: []
+
+- id: nimble_fingers
+  name: "Nimble Fingers"
+  type: advantage
+  cost: 2
+  description: "Your dexterous fingers can slip into any pocket unnoticed and pick any lock quietly."
+  effect: "+1 to Thievery checks."
+  pf2e_traits: []
+  toggles: []
+  modifiers:
+    - skill: thievery
+      value: 1
+      type: untyped
+  notes: []
+  rules: []
+
+
+- id: frail
+  name: "Frail"
+  type: disadvantage
+  cost: 2
+  description: "Your body is susceptible to diseases."
+  effect: "-1 to Fortitude saves against diseases."
+  exclusive: [strong_immune_system]
+  pf2e_traits: []
+  toggles: []
+  modifiers:
+    - skill: fortitude
+      value: -1
+      type: circumstance
+      predicate: ["item:trait:disease"]
+      label: "Frail"
+  notes: []
+  rules: []
+
+- id: poor_eyesight_near
+  name: "Poor Eyesight (Near-sighted)"
+  type: disadvantage
+  cost: 2
+  description: "You are near-sighted."
+  effect: "-1 to sight-based Perception and ranged attack rolls."
+  exclusive: [eagle_eye, poor_eyesight_far]
+  pf2e_traits: [visual]
+  toggles:
+    - id: sight
+      label: "Poor Eyesight: check relies on sight"
+      default: true
+  modifiers:
+    - skill: perception
+      value: -1
+      type: untyped
+      when: sight
+      label: "Poor Eyesight (sight-based)"
+    - skill: ranged-attack-roll
+      value: -1
+      type: untyped
+  notes: []
+  rules: []
+
+- id: poor_eyesight_far
+  name: "Poor Eyesight (Far-sighted)"
+  type: disadvantage
+  cost: 2
+  description: "You are far-sighted."
+  effect: "-1 to sight-based Perception and checks made using handheld tools."
+  exclusive: [eagle_eye, poor_eyesight_near]
+  pf2e_traits: []
+  toggles:
+    - id: sight
+      label: "Poor Eyesight: check relies on sight"
+      default: true
+  modifiers:
+    - skill: perception
+      value: -1
+      type: untyped
+      when: sight
+      label: "Poor Eyesight (sight-based)"
+    - skill: skill-check
+      value: -1
+      type: untyped
+      label: "Poor Eyesight (handheld tools)"
+      predicate:
+        - or:
+            - action:pick-a-lock
+            - action:disable-a-device
+            - action:treat-wounds
+            - action:administer-first-aid
+            - action:treat-disease
+            - action:treat-poison
+            - action:craft
+            - action:repair
+  notes: []
+  rules: []
+
+- id: clumsy
+  name: "Clumsy"
+  type: disadvantage
+  cost: 2
+  description: "You have a poor control over your body and are prone to tripping and hitting doorframes."
+  effect: "-1 to Acrobatics checks."
+  exclusive: [steady_feet]
+  pf2e_traits: []
+  toggles: []
+  modifiers:
+    - skill: acrobatics
+      value: -1
+      type: untyped
+  notes: []
+  rules: []
+
+- id: phobia
+  name: "Phobia"
+  type: disadvantage
+  cost: 1
+  description: "You have a debilitating fear of something. Pick a phobia."
+  effect: "When near an object of your phobia, you try to escape. If you cannot, you become frightened 1. The condition stays while the source is near."
+  custom_selection: true
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+  prompt: "Specify your phobia"
+
+- id: addiction
+  name: "Addiction"
+  type: disadvantage
+  cost: 3
+  description: "You are addicted to something. If you can't indulge in it for an amount of time decided when picking this trait, the craving makes you tense and irritable. You can start to overcome an addiction by abstaining and suffering the drawbacks for an amount of time picked based on addiction."
+  effect: "If you can't indulge the addiction, you get -1 on Diplomacy checks and -1 on Will saves"
+  custom_selection: true
+  pf2e_traits: []
+  toggles:
+    - id: withdrawal
+      label: "Withdrawal"
+      default: true
+  modifiers:
+    - skill: [diplomacy, will]
+      value: -1
+      type: circumstance
+      when: withdrawal
+  notes: []
+  rules: []
+
+- id: unlucky
+  name: "Unlucky"
+  type: disadvantage
+  cost: 2
+  description: "Lady Fortune does not favor you. You tend to get worse results when the outcome is purely random."
+  effect: "When rolling a flat check, roll twice and pick a worse result."
+  exclusive: [lucky]
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules:
+    - key: RollTwice
+      selector: flat-check
+      keep: lower
+
+- id: colorblind
+  name: "Colorblind"
+  type: disadvantage
+  cost: 1
+  description: "You have one of the forms of color blindness."
+  effect: "-3 to color-related checks."
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules:
+    - key: Note
+      selector: [perception, survival, society, thievery, crafting, medicine, nature, religion]
+      title: "{item|name}"
+      text: "−3 if this check depends on telling colors apart."
+
+- id: incompetent
+  name: "Incompetent"
+  type: disadvantage
+  cost: 2
+  description: "Choose a skill. You remarkably lack talent with that skill"
+  effect: "-1 to all checks with the selected skill."
+  custom_selection: true
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules:
+    - key: ChoiceSet
+      flag: incompetent
+      prompt: Choose the skill you lack talent in
+      choices:
+        config: skills
+    - key: FlatModifier
+      selector: "{item|flags.system.rulesSelections.incompetent}"
+      type: untyped
+      value: -1
+
+- id: personality_flaw
+  name: "Personality Flaw"
+  type: disadvantage
+  cost: 1
+  description: "You have a specific personality flaw that affects your social interactions and personal wellbeing. Examples: short-tempered, stingy, vain etc."
+  effect: "The effect is determined by the GM upon picking the trait."
+  custom_selection: true
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+  prompt: "Specify your flaw"
+
+- id: obligation
+  name: "Obligation"
+  type: disadvantage
+  cost: 2
+  description: "You hold an obligation to someone and must obey it or suffer the consequences."
+  effect: "You must honor your obligation if it comes up. Doing so at a detriment earns a Hero Point"
+  custom_selection: true
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+  prompt: "Specify your obligation"
+
+- id: susceptible_to_cold
+  name: "Susceptible to Cold"
+  type: disadvantage
+  cost: 1
+  description: "Your body is sensitive to low temperatures."
+  effect: "-1 to Fortitude saves to resist adverse cold effects."
+  exclusive: [adapted_to_cold]
+  pf2e_traits: []
+  toggles:
+    - id: cold
+      label: "Cold weather"
+  modifiers:
+    - skill: fortitude
+      value: -1
+      type: circumstance
+      when: cold
+  notes: []
+  rules: []
+
+- id: susceptible_to_heat
+  name: "Susceptible to Heat"
+  type: disadvantage
+  cost: 1
+  description: "Your body is sensitive to high temperatures."
+  effect: "-1 to Fortitude saves to resist adverse heat effects."
+  exclusive: [adapted_to_heat]
+  pf2e_traits: []
+  toggles:
+    - id: hot
+      label: "Hot weather"
+  modifiers:
+    - skill: fortitude
+      value: -1
+      type: circumstance
+      when: hot
+  notes: []
+  rules: []
+
+- id: speech_impediment
+  name: "Speech Impediment"
+  type: disadvantage
+  cost: 2
+  description: "You have a speech impediment."
+  effect: "-1 to Diplomacy and Intimidation checks."
+  pf2e_traits: []
+  toggles: []
+  modifiers:
+    - skill: [diplomacy, intimidation]
+      value: -1
+      type: untyped
+  notes: []
+  rules: []
+
+- id: light_sleeper
+  name: "Light Sleeper"
+  type: disadvantage
+  cost: 3
+  description: "You have an exceptionally sensitive sleep and require specific accommodations."
+  effect: "Unless sleeping in your house or a single-person rented room, you have a 20% chance to wake up fatigued."
+  foundry_text: "After resting anywhere else, roll @Check[flat|dc:5]. On a failure, you wake up @UUID[Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw]{Fatigued}."
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+
+- id: weak_stomach
+  name: "Weak Stomach"
+  type: disadvantage
+  cost: 1
+  description: "Your body handles bad food and toxins poorly."
+  effect: "-1 to Fortitude saves against ingested poisons."
+  exclusive: [iron_gut]
+  pf2e_traits: []
+  toggles: []
+  modifiers:
+    - skill: fortitude
+      value: -1
+      type: circumstance
+      predicate: ["item:trait:poison", "item:trait:ingested"]
+      label: "Iron Gut (vs ingested poison)"
+  notes: []
+  rules: []
+
+- id: cowardly
+  name: "Cowardly"
+  type: disadvantage
+  cost: 1
+  description: "Fear takes hold of you easily."
+  effect: "-1 to Will saves to avoid being frightened."
+  exclusive: [brave]
+  pf2e_traits: []
+  toggles: []
+  modifiers:
+    - skill: will
+      value: -1
+      predicate: ["item:trait:fear"]
+    - skill: will-dc
+      value: -1
+      predicate:
+        - or: [action:demoralize, item:trait:fear]
+  notes: []
+  rules: []
+
+- id: bad_liar
+  name: "Bad Liar"
+  type: disadvantage
+  cost: 2
+  description: "Your face is an open book whenever you are trying to be deceitful."
+  effect: "-1 to Deception checks to Lie."
+  exclusive: [convincing_liar]
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+
+- id: gullible
+  name: "Gullible"
+  type: disadvantage
+  cost: 1
+  description: "You tend to take people at their word."
+  effect: "-1 to Perception checks to Sense Motive."
+  exclusive: [people_reader]
+  pf2e_traits: []
+  toggles:
+    - id: reading_people
+      label: "Sense motive"
+  modifiers:
+    - skill: perception
+      value: -1
+      type: circumstance
+      when: reading_people
+  notes: []
+  rules: []
+
+- id: illiterate
+  name: "Illiterate"
+  type: disadvantage
+  cost: 2
+  description: "You never learned your letters."
+  effect: "You cannot read or write, and automatically fail checks that require literacy."
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+
+- id: notorious
+  name: "Notorious"
+  type: disadvantage
+  cost: 2
+  description: "Your reputation precedes you in a specific place or circle."
+  effect: "-1 to social checks with people who know your reputation there if you try to work against your known image. Choose the place or group when you take this trait."
+  custom_selection: true
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+
+- id: curiosity
+  name: "Curiosity"
+  type: disadvantage
+  cost: 1
+  description: "A mystery, a secret, or a locked door is a distraction tugging at your focus."
+  effect: "When you turn away from a mystery without investigating, you are distracted (-1 to all skill checks) until you engage with it or leave the area. Giving in when it clearly costs you earns a Hero Point."
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+
+- id: sticky_fingers
+  name: "Sticky Fingers"
+  type: disadvantage
+  cost: 1
+  description: "Small shiny things migrate into your pockets without your say-so."
+  effect: "Around small, unattended valuables, the GM may rule you have pocketed something without meaning to. Playing this out to your detriment earns a Hero Point."
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+
+- id: flamboyancy
+  name: "Flamboyancy"
+  type: disadvantage
+  cost: 1
+  description: "The flashy option calls to you, even when the boring one is smarter."
+  effect: "When you take the safe, unglamorous path over a flashy risk, you are sullen and off your game (-1 to all skill checks) for 1 round. Peacocking into trouble earns a Hero Point."
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+
+- id: bleeding_heart
+  name: "Bleeding Heart"
+  type: disadvantage
+  cost: 1
+  description: "You cannot walk past someone who genuinely needs help."
+  effect: "Ignoring someone in real need leaves you distracted (-1 to all skill checks) until you make it right or they are out of sight. Helping at real cost to yourself earns a Hero Point."
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+
+- id: grudge_holder
+  name: "Grudge Holder"
+  type: disadvantage
+  cost: 1
+  description: "You log every slight and you don't let them go."
+  effect: "You keep a running tally of those who have wronged you and struggle to cooperate with them; the GM may call on it. Letting a grudge steer you into trouble earns a Hero Point."
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
+
+- id: superstitious
+  name: "Superstitious"
+  type: disadvantage
+  cost: 1
+  description: "You keep to your little rituals."
+  effect: "Forced to break a personal ritual or ignore a bad omen, you are frightened 1 for 1 round. Following a superstition into inconvenience earns a Hero Point."
+  pf2e_traits: []
+  toggles: []
+  modifiers: []
+  notes: []
+  rules: []
