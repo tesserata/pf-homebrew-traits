@@ -162,6 +162,9 @@ def build_item(trait: dict) -> dict:
         description += "<hr />"
     description += to_html(trait.get("effect"))
 
+    if trait.get("foundry_text"):
+        description += to_html(trait["foundry_text"])
+
     return {
         "_id": item_id,
         "_key": f"!items!{item_id}",
@@ -184,12 +187,21 @@ def build_item(trait: dict) -> dict:
             "traits": {
                 "otherTags": [],
                 "rarity": "common",
-                "value": [TAG_TRAIT, "homebrew", trait.get("type"), *as_list(trait.get("pf2e_traits"))]
+                "value": [
+                    TAG_TRAIT,
+                    "homebrew",
+                    trait.get("type"),
+                    *as_list(trait.get("pf2e_traits")),
+                ],
             },
         },
         "effects": [],
         "folder": None,
-        "flags": {},
+        "flags": (
+            {"pf2e-homebrew-traits": {"prompt": trait["prompt"]}}
+            if trait.get("prompt")
+            else {}
+        ),
         "sort": 0,
     }
 
