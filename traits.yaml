@@ -4,14 +4,15 @@
   cost: 1
   description: "Animals tend to trust you, and you can read their moods better than most."
   effect: "+1 on Nature and Perception (Sense Motive) checks to communicate with animals."
-  toggles:
-    - id: animal_talk
-      label: "Animal Friend: communicating with an animal"
   modifiers:
     - skill: [nature, perception]
       value: 1
       type: circumstance
-      when: animal_talk
+      label: "Animal Friend (communicating with an animal)"
+      predicate:
+        - or:
+            - action:command-an-animal
+            - and: [action:sense-motive, target:trait:animal]
   notes: []
   rules: []
 
@@ -78,14 +79,12 @@
   cost: 1
   description: "You recognize magic easily."
   effect: "+1 to checks to Identify spells and magical items."
-  toggles:
-    - id: identifying
-      label: "Identifying a spell or a magical item"
   modifiers:
     - skill: [arcana, occultism, religion, nature]
       value: 1
       type: circumstance
-      when: identifying
+      label: "Magic Sense (identifying magic)"
+      predicate: [action:identify-magic]
   notes: []
   rules: []
 
@@ -96,14 +95,13 @@
   description: "Your voice is pleasant to the ear and well-controlled."
   effect: "+1 on Performance checks that rely on using voice."
   pf2e_traits: [auditory, linguistic]
-  toggles:
-    - id: voice_performance
-      label: "Using voice for a performance"
   modifiers:
     - skill: performance
       value: 1
       type: circumstance
-      when: voice_performance
+      label: "Beautiful Voice (using your voice)"
+      predicate:
+        - or: [action:perform:singing, action:perform:oratory]
   notes: []
   rules: []
 
@@ -113,14 +111,13 @@
   cost: 1
   description: "You conquer your fears easily."
   effect: "+1 to Will saves to avoid being frightened"
+  foundry_text: "When someone Demoralizes you, your Will DC counts as 1 higher. Apply this by hand."
   modifiers:
     - skill: will
       value: 1
+      type: circumstance
+      label: "Brave (vs fear)"
       predicate: ["item:trait:fear"]
-    - skill: will-dc
-      value: 1
-      predicate:
-        - or: [action:demoralize, item:trait:fear]
   notes: []
   rules: []
 
@@ -130,14 +127,12 @@
   cost: 2
   description: "You can bend your body to an extent most people can't."
   effect: "+1 to checks made to Escape."
-  toggles:
-    - id: escaping
-      label: "Trying to Escape"
   modifiers:
     - skill: [acrobatics, athletics]
       value: 1
       type: circumstance
-      when: escaping
+      label: "Contortionist (Escape)"
+      predicate: [action:escape]
   notes: []
   rules: []
 
@@ -148,14 +143,12 @@
   description: "You have a good sense of direction."
   effect: "+1 on Survival checks to navigate."
   pf2e_traits: []
-  toggles:
-    - id: navigating
-      label: "Using Survival to navigate."
   modifiers:
     - skill: survival
       value: 1
       type: circumstance
-      when: navigating
+      label: "Direction Sense (navigating)"
+      predicate: [action:sense-direction]
   notes: []
   rules: []
 
@@ -168,13 +161,15 @@
   exclusive: [poor_eyesight_near, poor_eyesight_far]
   pf2e_traits: [visual]
   toggles:
-    - id: sight_perception
-      label: "Using eyesight for Perception."
+    - id: sight
+      label: "Eagle Eye: check relies on sight"
+      default: true
   modifiers:
     - skill: perception
       value: 1
       type: circumstance
-      when: sight_perception
+      when: sight
+      label: "Eagle Eye (sight-based)"
   notes: []
   rules: []
 
@@ -186,17 +181,19 @@
   effect: "+1 on Diplomacy and Performance skill checks to Make an Impression, +2 if the other party could be attracted to you."
   exclusive: [unremarkable_appearance]
   pf2e_traits: [visual]
-  toggles:
-    - id: impression
-      label: "Make an Impression"
   modifiers:
     - skill: [diplomacy, performance]
       value: 1
       type: circumstance
-      when: impression
-  notes:
+      label: "Good Looks (Make an Impression)"
+      predicate: [action:make-an-impression]
+    # Both circumstance: if both are switched on, PF2e keeps only the higher (+2).
     - skill: [diplomacy, performance]
-      text: "+1 more if the other party could be attracted to you."
+      value: 2
+      type: circumstance
+      label: "Good Looks (they could be attracted to you)"
+      predicate: [homebrew:manual]
+  notes: []
   rules: []
 
 - id: hatred
@@ -246,14 +243,12 @@
   description: "You have an almost innate sense of danger."
   effect: "+1 to Perception checks to detect traps."
   pf2e_traits: []
-  toggles:
-    - id: trap_detection
-      label: "Detecting traps."
   modifiers:
     - skill: perception
       value: 1
       type: circumstance
-      when: trap_detection
+      label: "Sixth Sense (detecting traps)"
+      predicate: [homebrew:manual]
   notes: []
   rules: []
 
@@ -296,14 +291,12 @@
   description: "You easily make sense of mechanisms and think in complex technical systems."
   effect: "+1 to Crafting checks when working with mechanisms."
   pf2e_traits: []
-  toggles:
-    - id: working_mechanisms
-      label: "Working with mechanisms."
   modifiers:
     - skill: crafting
       value: 1
       type: circumstance
-      when: working_mechanisms
+      label: "Technical Mind (working with mechanisms)"
+      predicate: [homebrew:manual]
   notes: []
   rules: []
 
@@ -317,7 +310,7 @@
   pf2e_traits: []
   toggles:
     - id: crowded
-      label: "Hiding in a crowd."
+      label: "Unremarkable Appearance: in a populated area"
   modifiers:
     - skill: stealth
       value: 1
@@ -334,13 +327,12 @@
   effect: "+1 to Deception checks to Lie."
   exclusive: [bad_liar]
   pf2e_traits: []
-  toggles:
-    - id: lying
   modifiers:
     - skill: deception
       value: 1
       type: circumstance
-      when: lying
+      label: "Convincing Liar (Lie)"
+      predicate: [action:lie]
   notes: []
   rules: []
 
@@ -352,14 +344,12 @@
   effect: "+1 to Perception checks to Sense Motive."
   exclusive: [gullible]
   pf2e_traits: []
-  toggles:
-    - id: reading_people
-      label: "Sense motive"
   modifiers:
     - skill: perception
       value: 1
       type: circumstance
-      when: reading_people
+      label: "People Reader (Sense Motive)"
+      predicate: [action:sense-motive]
   notes: []
   rules: []
 
@@ -431,14 +421,13 @@
   description: "You're just so small and adorable; it's especially difficult to say no to you."
   effect: "+1 on Diplomacy and Performance skill checks to Make an Impression, +1 to the same checks of other party members when you Aid them."
   pf2e_traits: []
-  toggles:
-    - id: impression_cute
-      label: "Make an Impression or Aid a party member"
   modifiers:
     - skill: [diplomacy, performance]
       value: 1
       type: circumstance
-      when: impression_cute
+      label: "Cute (Make an Impression)"
+      predicate: [action:make-an-impression]
+  notes: []
   rules: []
 
 - id: lucky
@@ -468,7 +457,9 @@
   modifiers:
     - skill: stealth
       value: 1
-      type: untyped
+      type: circumstance
+      label: "Small (Hide)"
+      predicate: [action:hide]
   notes: []
   rules: []
 
@@ -483,10 +474,11 @@
   modifiers:
     - skill: thievery
       value: 1
-      type: untyped
+      type: circumstance
   notes: []
   rules: []
 
+# --- Disadvantages ---
 
 - id: frail
   name: "Frail"
@@ -500,9 +492,9 @@
   modifiers:
     - skill: fortitude
       value: -1
-      type: circumstance
+      type: untyped
       predicate: ["item:trait:disease"]
-      label: "Frail"
+      label: "Frail (vs diseases)"
   notes: []
   rules: []
 
@@ -537,7 +529,7 @@
   description: "You are far-sighted."
   effect: "-1 to sight-based Perception and checks made using handheld tools."
   exclusive: [eagle_eye, poor_eyesight_near]
-  pf2e_traits: []
+  pf2e_traits: [visual]
   toggles:
     - id: sight
       label: "Poor Eyesight: check relies on sight"
@@ -548,10 +540,10 @@
       type: untyped
       when: sight
       label: "Poor Eyesight (sight-based)"
-    - skill: skill-check
+    - skill: [thievery, medicine, crafting]
       value: -1
       type: untyped
-      label: "Poor Eyesight (handheld tools)"
+      label: "Poor Eyesight (using a handheld tool)"
       predicate:
         - or:
             - action:pick-a-lock
@@ -563,7 +555,12 @@
             - action:craft
             - action:repair
   notes: []
-  rules: []
+  rules:
+    - key: Note
+      selector: [thievery, medicine, crafting]
+      visibility: gm
+      title: "{item|name}"
+      text: "−1 if this check uses a handheld tool."
 
 - id: clumsy
   name: "Clumsy"
@@ -588,6 +585,7 @@
   description: "You have a debilitating fear of something. Pick a phobia."
   effect: "When near an object of your phobia, you try to escape. If you cannot, you become frightened 1. The condition stays while the source is near."
   custom_selection: true
+  foundry_text: "If you can't get away from the object of your phobia, you are @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1} while it's near."
   pf2e_traits: []
   toggles: []
   modifiers: []
@@ -605,7 +603,7 @@
   pf2e_traits: []
   toggles:
     - id: withdrawal
-      label: "Withdrawal"
+      label: "Addiction: withdrawal"
       default: true
   modifiers:
     - skill: [diplomacy, will]
@@ -614,6 +612,7 @@
       when: withdrawal
   notes: []
   rules: []
+  prompt: "Specify your addiction"
 
 - id: unlucky
   name: "Unlucky"
@@ -775,9 +774,9 @@
   modifiers:
     - skill: fortitude
       value: -1
-      type: circumstance
+      type: untyped
       predicate: ["item:trait:poison", "item:trait:ingested"]
-      label: "Iron Gut (vs ingested poison)"
+      label: "Weak Stomach (vs ingested poison)"
   notes: []
   rules: []
 
@@ -788,16 +787,15 @@
   description: "Fear takes hold of you easily."
   effect: "-1 to Will saves to avoid being frightened."
   exclusive: [brave]
+  foundry_text: "When someone Demoralizes you, your Will DC counts as 1 lower. Apply this by hand."
   pf2e_traits: []
   toggles: []
   modifiers:
     - skill: will
       value: -1
+      type: untyped
+      label: "Cowardly (vs fear)"
       predicate: ["item:trait:fear"]
-    - skill: will-dc
-      value: -1
-      predicate:
-        - or: [action:demoralize, item:trait:fear]
   notes: []
   rules: []
 
@@ -810,9 +808,19 @@
   exclusive: [convincing_liar]
   pf2e_traits: []
   toggles: []
-  modifiers: []
+  modifiers:
+    - skill: deception
+      value: -1
+      type: untyped
+      label: "Bad Liar (Lie)"
+      predicate: [action:lie]
   notes: []
-  rules: []
+  rules:
+    - key: Note
+      selector: deception
+      visibility: gm
+      title: "{item|name}"
+      text: "−1 if this is a Lie."
 
 - id: gullible
   name: "Gullible"
@@ -822,16 +830,19 @@
   effect: "-1 to Perception checks to Sense Motive."
   exclusive: [people_reader]
   pf2e_traits: []
-  toggles:
-    - id: reading_people
-      label: "Sense motive"
   modifiers:
     - skill: perception
       value: -1
-      type: circumstance
-      when: reading_people
+      type: untyped
+      label: "Gullible (Sense Motive)"
+      predicate: [action:sense-motive]
   notes: []
-  rules: []
+  rules:
+    - key: Note
+      selector: perception
+      visibility: gm
+      title: "{item|name}"
+      text: "−1 if this is Sense Motive."
 
 - id: illiterate
   name: "Illiterate"
@@ -855,8 +866,11 @@
   pf2e_traits: []
   toggles: []
   modifiers: []
-  notes: []
+  notes:
+    - skill: [diplomacy, deception, intimidation]
+      text: "−1 with people who know your reputation, if you act against your known image."
   rules: []
+  prompt: "Where or with whom are you notorious?"
 
 - id: curiosity
   name: "Curiosity"
@@ -865,8 +879,14 @@
   description: "A mystery, a secret, or a locked door is a distraction tugging at your focus."
   effect: "When you turn away from a mystery without investigating, you are distracted (-1 to all skill checks) until you engage with it or leave the area. Giving in when it clearly costs you earns a Hero Point."
   pf2e_traits: []
-  toggles: []
-  modifiers: []
+  toggles:
+    - id: distracted
+      label: "Curiosity: distracted"
+  modifiers:
+    - skill: skill-check
+      value: -1
+      type: circumstance
+      when: distracted
   notes: []
   rules: []
 
@@ -889,8 +909,14 @@
   description: "The flashy option calls to you, even when the boring one is smarter."
   effect: "When you take the safe, unglamorous path over a flashy risk, you are sullen and off your game (-1 to all skill checks) for 1 round. Peacocking into trouble earns a Hero Point."
   pf2e_traits: []
-  toggles: []
-  modifiers: []
+  toggles:
+    - id: sullen
+      label: "Flamboyancy: sullen"
+  modifiers:
+    - skill: skill-check
+      value: -1
+      type: circumstance
+      when: sullen
   notes: []
   rules: []
 
@@ -901,8 +927,14 @@
   description: "You cannot walk past someone who genuinely needs help."
   effect: "Ignoring someone in real need leaves you distracted (-1 to all skill checks) until you make it right or they are out of sight. Helping at real cost to yourself earns a Hero Point."
   pf2e_traits: []
-  toggles: []
-  modifiers: []
+  toggles:
+    - id: distracted
+      label: "Bleeding Heart: distracted"
+  modifiers:
+    - skill: skill-check
+      value: -1
+      type: circumstance
+      when: distracted
   notes: []
   rules: []
 
@@ -924,6 +956,7 @@
   cost: 1
   description: "You keep to your little rituals."
   effect: "Forced to break a personal ritual or ignore a bad omen, you are frightened 1 for 1 round. Following a superstition into inconvenience earns a Hero Point."
+  foundry_text: "Forced to break a ritual or ignore a bad omen, you are @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}."
   pf2e_traits: []
   toggles: []
   modifiers: []
