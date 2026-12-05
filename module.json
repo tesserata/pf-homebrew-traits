@@ -3,9 +3,9 @@
   "title": "PF2e Homebrew Traits",
   "description": "A set of homebrew character advantages and disadvantages implemented as bonus feats.",
   "url": "https://github.com/tesserata/pf-homebrew-traits",
-  "manifest": "https://raw.githubusercontent.com/tesserata/pf-homebrew-traits/releases/latest/download/module.json",
-  "download": "https://github.com/tesserata/pf-homebrew-traits/releases/download/v0.1.0/module.zip",
-  "version": "0.1.0",
+  "manifest": "https://github.com/tesserata/pf-homebrew-traits/releases/download/latest/module.json",
+  "download": "https://github.com/tesserata/pf-homebrew-traits/releases/download/latest/module.zip",
+  "version": "0.2.0",
   "authors": [
     {"name": "tesserata"}
   ],
