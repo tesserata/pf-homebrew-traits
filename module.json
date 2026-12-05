@@ -22,7 +22,7 @@
       }
     }]
   },
-  "esmodules": ["tools/trait-prompt.js"],
+  "esmodules": ["scripts/trait-prompt.js"],
   "packs": [
     {
       "name": "character-traits",
